@@ -1,0 +1,1165 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --card-width: 230px;
+    --card-height: 340px;
+    --carousel-perspective: 1200px;
+    --accent-color: #ff6b35;
+}
+
+body {
+    background: #000;
+    color: white;
+    overflow-x: hidden;
+}
+
+.box {
+    width: auto;
+    height: 500px;
+    background-image: url("images/background_efct_img/gray\ shape.png"); /* path to your image */
+    background-size: cover;      /* makes image cover the box */
+    rotate: 180deg;
+}
+
+
+/* BACKGROUND IMAGES */
+.gray-back {
+    position: absolute;
+    bottom: -130px;
+    left: 0;
+    width: 100%;
+    z-index: -2;   /* bottom layer */
+}
+
+.orange-back {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    z-index: -1;   /* above gray */
+    animation: moveBg 8s ease-in-out infinite alternate;
+}
+
+/* Soft orange movement */
+@keyframes moveBg {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.05) translateY(-10px); }
+}
+
+/* HEADER */
+header {
+    position: absolute;
+    top: 30px;
+    left: 60px;
+    right: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 5;
+}
+
+header h1 {
+    font-size: 30px;
+    font-weight: 600;
+    font-family: 'Qurova Demo';
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+    align-items: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+    opacity: 0.8;
+    transition: 0.3s;
+    font-family: 'Qurova Demo';
+}
+
+nav a:hover {
+    opacity: 1;
+    color: #ff6a00;
+    text-shadow: #ffffff 0px 0 15px;
+}
+
+/* Button */
+nav li:last-child a {
+    background: white;
+    color: black;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+/* HERO SECTION */
+.hero {
+    padding: 180px 80px 100px 80px;
+    min-height: 100vh;
+    position: relative;
+    z-index: 2;
+}
+
+/* HERO LAYOUT */
+.hero-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* LEFT */
+.left h4 {
+    font-size: 60px;
+    margin-bottom: 40px;
+    font-family: 'Qurova Demo';
+}
+
+.left h1 {
+    font-size: 120px;
+    line-height: 95px;
+    font-weight: 700;
+    font-family: 'Qurova Demo';
+    margin-left: 35px;
+}
+
+.left {
+    opacity: 0.8;
+    margin-top: 80px;
+    margin-left: 25px;
+}
+
+/* RIGHT */
+.right {
+    max-width: 500px;
+    margin-right: 40px;
+    margin-top: 115px;
+
+}
+
+.right h3 {
+    font-size: 30px;
+    margin-bottom: 20px;
+    font-family: 'Qurova Demo';
+    line-height: 40px;
+    letter-spacing: 3px;
+}
+
+.right p {
+    font-size: 14px;
+    opacity: 0.8;
+    font-family: 'Qurova Demo';
+    line-height: 20px;
+    letter-spacing: 2px;
+}
+
+/* SERVICES */
+.services {
+    display: flex;
+    font-family: 'Qurova Demo';
+    justify-content: space-between;
+    margin-top: 100px;
+    margin-left: 120px;
+    margin-right: 140px;
+    font-size: 14px;
+}
+
+.services span {
+    color: #ff6a00;
+    font-weight: 600;
+    margin-right: 8px;
+}
+
+.services p {
+    opacity: 0.8;
+    margin-top: 15px;
+    font-family: 'Qurova Demo';
+}
+
+/* TRUSTED (ON GRAY SHAPE) */
+.trusted {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 65px;
+    margin-right: 120px;
+    margin-left: 120px;
+    align-items: center;
+    z-index: 3;        /* above backgrounds */
+}
+
+.trusted p {
+    font-family: 'Qurova Demo';
+    font-size: 16px;
+    opacity: 0.8;
+    line-height: 20px;
+}
+
+.logos {
+    display: flex;
+    gap: 60px;
+    align-items: center;
+}
+
+.logos img {
+    height: auto;
+    max-height: 48px; /* default maximum height */
+    display: block;
+    transition: transform 200ms ease, opacity 200ms ease;
+    opacity: 0.95;
+}
+
+/* Specific visual sizes for each logo to balance composition */
+.logos img.mille { max-height: 44px; }
+.logos img.sawtlook { max-height: 28px; opacity: 0.98; }
+.logos img.elm { max-height: 72px; }
+
+.logos img:hover { transform: scale(1.06); opacity: 1; }
+
+/* MINI ABOUT adjustments */
+.mini-about {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 60px 80px;
+    gap: 2rem;
+}
+
+.mini-about-left .mini-about-title {
+    color: #ff6a00; /* orange h2 */
+    font-size: 35px;
+    line-height: 1.05;
+}
+
+.mini-about-left .mini-about-sub {
+    margin-top: 12px;
+    font-size: 48px;
+    opacity: 0.9;
+    letter-spacing: 2px;
+}
+
+.mini-about-right h3 { 
+    margin-bottom: 10px; 
+    font-size: 32px;
+}
+
+.mini-about-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 35px;
+}
+
+.mini-about-cta { 
+    margin: 0; 
+    opacity: 0.8; 
+    font-size: 16px;
+    font-family: 'Qurova Demo';
+    line-height: normal;
+}
+
+.btn-group { display: flex;
+    gap: 0.8rem;
+    font-family: 'Qurova Demo';
+    text-decoration: none;
+}
+
+.btn {
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-weight: 550;
+    text-decoration: none;
+    color: white;
+    background:#ff6a00;
+}
+
+/* Get-in-touch pill CTA */
+.btn-get {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: #fff;
+    color: #000;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.22);
+    position: relative;
+}
+
+.btn-get:hover {
+    transform: translateY(-2px);
+}
+
+/* circular orange icon at the right using pseudo element */
+.btn-get::after {
+    content: '\2192'; /* right arrow */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    color: white;
+    font-weight: 700;
+    box-shadow: 0 8px 18px rgba(255,106,0,0.18);
+    margin-left: 6px;
+    flex: 0 0 36px;
+}
+
+.btn-get:hover::after {
+    transform: translateX(3px);
+}
+
+/* Small responsive tweak so the pill doesn't overflow on narrow screens */
+@media (max-width: 420px) {
+    .btn-get { padding: 8px 12px; font-size: 14px; }
+    .btn-get::after { width: 30px; height: 30px; font-size: 14px; }
+}
+
+/* Responsive: stack on narrow screens */
+@media (max-width: 900px) {
+    .mini-about { flex-direction: column; padding: 40px 20px; }
+    .mini-about-row { flex-direction: column; align-items: flex-start; }
+    .btn-group { width: 100%; }
+}
+
+.under-about {
+    display: flex;
+    margin-top: -75px;
+    align-items: center;
+    padding: 60px 80px;
+    gap: 2rem;
+}
+
+.mini-about-img {
+    width: 35%;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.mini-about-img:not(:last-child) {
+  margin-right: -40px;
+}
+
+.projects-header {
+    text-align: center;
+    font-size: 30px;
+    color: #ffffff;
+}
+
+.projects-header-p {
+    font-size: 14px;
+    opacity: 0.8;
+    font-family: 'Qurova Demo';
+    line-height: 40px;
+    letter-spacing: 2px;
+}
+
+.carousel-main-viewport {
+    width: 100vw;
+    /* reduced height so carousel doesn't push content so far down */
+    height: 72vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    /* AJUSTE: Máscara al 2% para que las cartas 1 y 7 se vean bien cortadas en el borde */
+    mask-image: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 2%, rgba(0,0,0,1) 98%, rgba(0,0,0,0) 100%);
+    -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 2%, rgba(0,0,0,1) 98%, rgba(0,0,0,0) 100%);
+}
+
+.carousel-container {
+    width: 100vw;
+    /* smaller container height to reduce top spacing */
+    height: 68vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    perspective: var(--carousel-perspective); 
+}
+
+.carousel-track-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform-style: preserve-3d; 
+    z-index: 1; 
+}
+
+.carousel-nav-buttons {
+    position: absolute;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    box-sizing: border-box;
+    z-index: 10; 
+    pointer-events: none; 
+}
+
+/* Hide nav buttons when using touchpad or to keep a clean look */
+.carousel-nav-buttons { display: none !important; }
+
+.nav-btn {
+    pointer-events: auto; 
+    background: rgba(0, 0, 0, 0.4);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.nav-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--accent-color);
+    border-color: var(--accent-color);
+    transform: scale(1.1);
+    box-shadow: 0 4px 25px var(--accent-color);
+}
+
+.carousel-pagination {
+    /* pagination under carousel intentionally hidden */
+    display: none !important;
+    visibility: hidden;
+    height: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.pagination-tab {
+    width: 25px; 
+    height: 4px; 
+    border-radius: 4px; 
+    background: rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.pagination-tab.active {
+    width: 50px; 
+    background: var(--accent-color);
+    box-shadow: 0 0 15px var(--accent-color); 
+}
+
+.card-wrapper {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    transform-style: preserve-3d;
+    cursor: pointer; 
+}
+
+.carousel-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 0;
+    color: #fff;
+    opacity: 0.25; 
+    transition: all 0.6s ease;
+    text-transform: capitalize;
+    white-space: nowrap; 
+}
+
+.card-wrapper.center .carousel-title {
+    color: var(--accent-color);
+    font-weight: 700;
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.card {
+    width: var(--card-width); 
+    height: var(--card-height);
+    background-size: cover;
+    background-position: center;
+    border-radius: 15px; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid #ff0000;
+    box-shadow: 0 15px 50px rgba(91, 56, 36, 0.7);
+    
+    /* ELIMINADO: Reflejo en el suelo (Glass Effect) */
+    
+    transition: box-shadow 0.6s ease, filter 0.6s ease;
+    filter: brightness(1) grayscale(0); 
+}
+
+/* Discover overlay (target + label) */
+.card { position: relative; overflow: hidden; }
+.discover-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    pointer-events: none; /* container doesn't block clicks */
+}
+
+.discover-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(90deg, rgba(0,0,0,0.45), rgba(0,0,0,0.25));
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.6), 0 0 18px rgba(255,90,31,0.06) inset;
+    transform: translateY(8px);
+    opacity: 0;
+    transition: transform 0.36s cubic-bezier(0.2,0.9,0.2,1), opacity 0.36s ease, box-shadow 0.36s ease;
+    pointer-events: auto; /* allow clicks only on the button */
+}
+
+.discover-button svg { flex: 0 0 auto; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.45)); }
+.discover-button .discover-label { font-size: 13px; font-weight: 600; letter-spacing: 0.4px; text-transform: none; }
+
+/* show overlay for center card and on hover */
+.card-wrapper.center .discover-button,
+.card:hover .discover-button {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card-wrapper.center .card {
+    box-shadow: 
+        0 20px 60px color-mix(in srgb, var(--accent-color) 40%, transparent), 
+        inset 0 0 30px rgba(255,255,255,0.05);
+}
+
+.card-wrapper.center {
+    z-index: 10;
+}
+
+@media (max-width: 768px) {
+    :root {
+        --card-width: 140px; 
+        --card-height: 210px;
+    }
+    .carousel-title { font-size: 1rem; }
+    .carousel-nav-buttons { padding: 0 10px; }
+    .nav-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+}
+
+.reviews-header {
+    text-align: center;
+    margin-top: 90px;
+}
+
+.reviews-header .reviews-title {
+    font-size: 3.5rem;
+    color: #ff5100;
+    box-shadow: #ff6a00;
+}
+
+.reviews-header .reviews-p {
+    font-size: 12px;
+    opacity: 0.8;
+    font-family: 'Qurova Demo';
+    line-height: 40px;
+    letter-spacing: 2px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+.testimonial-section {
+  position: relative;
+  overflow: hidden;
+  padding: 80px 0;
+}
+
+.testimonial-section .testimonial-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.testimonial-section .testimonial-container:active {
+  cursor: grabbing;
+}
+
+.testimonial-section .testimonial-track {
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+  padding: 18px 6px;
+  will-change: transform;
+  transform: translateX(0);
+  transition: transform 0.22s ease;
+}
+
+.testimonial-section .testimonial-card {
+  flex: 0 0 min(360px, 82vw);
+  min-height: 320px;
+  position: relative;
+  padding: 28px;
+  border-radius: 28px;
+  color: #fff;
+  overflow: hidden;
+
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.06));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+
+  opacity: 0.45;
+  transform: scale(0.92);
+  transition:
+    transform 0.45s cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 0.45s ease,
+    box-shadow 0.45s ease,
+    border-color 0.45s ease,
+    filter 0.45s ease;
+}
+
+.testimonial-section .testimonial-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02));
+  pointer-events: none;
+}
+
+.testimonial-section .testimonial-card::after {
+  content: "";
+  position: absolute;
+  inset: -40% -20%;
+  background: radial-gradient(circle at top, rgba(255, 106, 0, 0.18), transparent 55%);
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.testimonial-section .testimonial-card-active {
+  opacity: 1;
+  transform: scale(1);
+  border-color: rgba(255, 106, 0, 0.45);
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.42),
+    0 0 0 1px rgba(255, 106, 0, 0.12),
+    0 0 40px rgba(255, 106, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  filter: saturate(1.05);
+}
+
+.testimonial-section .testimonial-quote {
+  font-size: 68px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.28);
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.testimonial-section .testimonial-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+  position: relative;
+  z-index: 1;
+}
+
+.testimonial-section .testimonial-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  flex: 0 0 58px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  background-size: cover;
+  background-position: center;
+}
+
+.testimonial-section .avatar-1 {
+    background-image: url("images/recomendations_pfp/hiba.jpg");
+}
+
+.testimonial-section .avatar-2 {
+    background-image: url("images/recomendations_pfp/malasombra and mohammed fj.jpg");
+}
+
+.testimonial-section .avatar-3 {
+    background-image: url("images/recomendations_pfp/fouad oubla.jpeg");
+}
+
+.testimonial-section .avatar-4 {
+    background-image: url("images/recomendations_pfp/malasombra and mohammed fj.jpg");
+}
+
+.testimonial-section .testimonial-name {
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin: 0 0 4px;
+  letter-spacing: 0.2px;
+}
+
+.testimonial-section .testimonial-role {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.testimonial-section .testimonial-text {
+  position: relative;
+  z-index: 1;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* collapsed state: limit height and show fade */
+.testimonial-section .testimonial-text {
+    max-height: 108px; /* collapsed height, adjust as desired */
+    overflow: hidden;
+    position: relative;
+}
+
+.testimonial-section .testimonial-text::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 36px;
+    background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(0,0,0,0.35) 100%);
+    pointer-events: none;
+}
+
+/* expanded */
+.testimonial-section .testimonial-card.expanded .testimonial-text {
+    max-height: 2000px;
+}
+
+.testimonial-section .testimonial-card.expanded .testimonial-text::after {
+    display: none;
+}
+
+.testimonial-toggle {
+    margin-top: 12px;
+    background: transparent;
+    border: none;
+    color: #ffd6a8;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 6px 0;
+}
+.testimonial-toggle:focus {
+    outline: 2px solid rgba(255,166,0,0.32);
+    outline-offset: 3px;
+}
+
+.testimonial-section .testimonial-card-active .testimonial-name {
+  color: #fff;
+  text-shadow: 0 0 18px rgba(255, 106, 0, 0.18);
+}
+
+.testimonial-section .testimonial-card-active .testimonial-role {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+@media (max-width: 768px) {
+  .testimonial-section {
+    padding: 60px 0;
+  }
+
+  .testimonial-section .testimonial-card {
+    flex-basis: 84vw;
+    min-height: 300px;
+    padding: 22px;
+  }
+
+  .testimonial-section .testimonial-quote {
+    font-size: 58px;
+  }
+}
+
+
+/* === TESTIMONIAL CAROUSEL FADE (REAL MASK) === */
+
+.testimonial-container {
+  position: relative;
+  overflow: hidden;
+
+  /* Smooth fade left and right */
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 15%,
+    black 85%,
+    transparent 100%
+  );
+
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 15%,
+    black 85%,
+    transparent 100%
+  );
+}
+
+
+.carousel-button {
+    padding: 8px 18px;
+    font-family: 'Qurova Demo';
+    border-radius: 20px;
+    text-decoration: none;
+    color: rgb(0, 0, 0);
+    background:#ff4400;
+}
+.carousel-button-reviews {
+    text-align: center;
+    margin-top: -50px;
+}
+
+
+.contact-section {
+    padding: 120px 80px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Subtle radial accent glow */
+.contact-section::before {
+    content: "";
+    position: absolute;
+    inset: -30% -10%;
+    background: radial-gradient(circle at center, rgba(255,106,0,0.08), transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ---------- HEADER ---------- */
+
+.contact-header {
+    text-align: center;
+    margin-bottom: 70px;
+    position: relative;
+    z-index: 1;
+}
+
+.contact-title {
+    font-size: 3.5rem;
+    font-family: 'Qurova Demo';
+    letter-spacing: 2px;
+}
+
+.contact-highlight {
+    color: var(--accent-color);
+    text-shadow: 0 0 25px rgba(255,106,0,0.35);
+}
+
+.contact-description {
+    margin-top: 20px;
+    font-size: 14px;
+    opacity: 0.75;
+    letter-spacing: 2px;
+    font-family: 'Qurova Demo';
+}
+
+/* ---------- GRID ---------- */
+
+.contact-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------- CARD ---------- */
+
+.contact-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 26px 28px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #fff;
+    overflow: hidden;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,0.14),
+        rgba(255,255,255,0.06)
+    );
+
+    border: 1px solid rgba(255,255,255,0.15);
+
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+
+    box-shadow:
+        0 18px 45px rgba(0,0,0,0.35),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+
+    transition:
+        transform 0.45s cubic-bezier(0.23, 1, 0.32, 1),
+        box-shadow 0.45s ease,
+        border-color 0.45s ease;
+}
+
+/* glow layer */
+.contact-card::after {
+    content: "";
+    position: absolute;
+    inset: -40% -20%;
+    background: radial-gradient(circle at top, rgba(255,106,0,0.18), transparent 55%);
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+/* Hover Effect */
+.contact-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: rgba(255,106,0,0.45);
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,0.45),
+        0 0 0 1px rgba(255,106,0,0.15),
+        0 0 40px rgba(255,106,0,0.25);
+}
+
+/* ---------- ICON ---------- */
+
+.contact-icon {
+    
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contact-icon img {
+    width: 30px;      /* control icon size */
+    height: 30px;
+    object-fit: contain;
+}
+
+/* ---------- INFO ---------- */
+
+.contact-info h3 {
+    margin: 0 0 4px;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.contact-info p {
+    margin: 0;
+    font-size: 0.9rem;
+    opacity: 0.75;
+}
+
+/* ---------- ARROW ---------- */
+
+.contact-arrow {
+    margin-left: auto;
+    font-size: 20px;
+    opacity: 0.5;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.contact-card:hover .contact-arrow {
+    transform: translateX(6px);
+    opacity: 1;
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 768px) {
+    .contact-section {
+        padding: 80px 20px;
+    }
+
+    .contact-title {
+        font-size: 2.5rem;
+    }
+}
+
+/* ---------- PROJECT GALLERY CAROUSEL ---------- */
+.project-gallery { padding: 40px 60px; }
+
+.project-carousel {
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.pc-btn {
+    background: rgba(255,255,255,0.06);
+    color: #fff;
+    border: none;
+    width:46px;
+    height:46px;
+    border-radius:50%;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    font-size:26px;
+    transition: transform 0.18s ease, background 0.18s ease;
+}
+.pc-btn:hover { transform: translateY(-3px); background: rgba(255,255,255,0.09); }
+
+.pc-viewport {
+    overflow: hidden;
+    flex:1 1 auto;
+}
+
+.pc-track {
+    display:flex;
+    gap:16px;
+    will-change: transform;
+    transition: transform 0.45s cubic-bezier(0.22,1,0.36,1);
+}
+
+.pc-item {
+    flex: 0 0 calc(40% - 12px);
+    min-width: 220px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+    background: #111;
+}
+.pc-item img { width:100%; height:100%; object-fit:cover; display:block; }
+
+@media (max-width: 900px) {
+    .pc-item { flex: 0 0 calc(70% - 12px); min-width: 220px; }
+}
+
+@media (max-width: 480px) {
+    .pc-btn { width:40px; height:40px; font-size:20px; }
+}
+
+
+/* ---------- SITE FOOTER ---------- */
+.site-footer {
+    padding: 36px 80px;
+    color: #fff;
+    position: relative;
+    z-index: 3;
+}
+
+.site-footer .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto 18px auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.site-footer .footer-left,
+.site-footer .footer-right {
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 18px 20px;
+    border-radius: 12px;
+}
+
+.footer-brand {
+    font-family: 'Qurova Demo';
+    font-size: 20px;
+    color: #fff;
+    margin-bottom: 6px;
+}
+
+.footer-desc {
+    opacity: 0.75;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: rgba(255,255,255,0.72);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: var(--accent-color);
+    text-shadow: 0 0 12px rgba(255,106,0,0.12);
+}
+
+.footer-right { display: flex; flex-direction: column; gap: 12px; align-items: flex-end; }
+.footer-contact { display: flex; gap: 12px; align-items: center; }
+.footer-contact img { width: 22px; height: 22px; opacity: 0.95; }
+.footer-contact a { color: rgba(255,255,255,0.9); text-decoration: none; font-size: 14px; }
+
+.footer-social { display: flex; gap: 12px; align-items: center; }
+.footer-social a { display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: 8px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.03); transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.footer-social img { width: 18px; height: 18px; display: block; }
+.footer-social a:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(255,106,0,0.08); }
+
+.footer-bottom { text-align: center; opacity: 0.6; font-size: 13px; }
+
+@media (max-width: 860px) {
+    .site-footer { padding: 28px 20px; }
+    .site-footer .footer-inner { flex-direction: column; align-items: stretch; }
+    .footer-right { align-items: flex-start; }
+}
